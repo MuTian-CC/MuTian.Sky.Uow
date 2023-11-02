@@ -54,6 +54,7 @@ namespace MuTian.Sky.Uow
                     {
                         continue;
                     }
+
                     var instance = ServiceProvider.GetRequiredService(type);
                     if (instance != null && instance is DbContext)
                     {

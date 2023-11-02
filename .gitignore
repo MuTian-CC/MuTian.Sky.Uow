@@ -1,4 +1,5 @@
 *.nupkg
-/obj
-/bin
+obj/
+bin/
+Migrations/
 /.vs
