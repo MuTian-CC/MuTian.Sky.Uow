@@ -5,6 +5,8 @@ using Microsoft.EntityFrameworkCore;
 using MuTian.Sky.Core.Extensions;
 using MuTian.Sky.Uow.Filters;
 using MuTian.Sky.Uow.Extensions;
+using MuTian.Sky.Core;
+
 namespace MuTian.Sky.Uow.API.Test
 {
     public class Program
@@ -16,7 +18,8 @@ namespace MuTian.Sky.Uow.API.Test
             builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());
             builder.Host.ConfigureContainer<ContainerBuilder>(config =>
             {
-                builder.Services.AddAutomaticInjectionModule(config);
+                config.RegisterModule<MuTianAutomaticInjectionModule>();
+                config.RegisterModule<MuTianUowModule>();
             });
             // Add services to the container.
             builder.Services.AddDbContext<TestDbContext>(opt => {

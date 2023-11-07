@@ -19,8 +19,4 @@
     <ProjectReference Include="..\MuTian.Sky.Uow\MuTian.Sky.Uow.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Controllers\" />
-  </ItemGroup>
-
 </Project>

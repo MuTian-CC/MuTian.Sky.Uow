@@ -17,11 +17,10 @@ namespace MuTian.Sky.Uow
         public static void Init()
         {
             DbContextTypes = new List<Type>();
-
             var compilationLibrarys = DependencyContext
             .Default
             .RuntimeLibraries
-            .Where(c => !c.Serviceable && c.Type != "package" && c.Type == "project");
+            .Where(c => !c.Serviceable && c.Type == "project");
 
             foreach (var lib in compilationLibrarys)
             {

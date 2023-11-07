@@ -5,7 +5,7 @@ using MuTian.Sky.Uow.Attributes;
 namespace MuTian.Sky.Uow
 {
     [NoUnitOfWork]
-    public class MuTianDbContext<TDbContext> : DbContext, IDependencyTransient where TDbContext : DbContext
+    public class MuTianDbContext<TDbContext> : DbContext where TDbContext : DbContext
     {
         public IUnitOfWorkManager UnitOfWorkManager { get; set; }
         public MuTianDbContext()

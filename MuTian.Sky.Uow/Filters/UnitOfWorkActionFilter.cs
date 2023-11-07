@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace MuTian.Sky.Uow.Filters
 {
-    public class UnitOfWorkActionFilter : IAsyncActionFilter, IDependencyTransient
+    public class UnitOfWorkActionFilter : IAsyncActionFilter
     {
         public IUnitOfWorkManager UnitOfWorkManager { get; set; }
 
