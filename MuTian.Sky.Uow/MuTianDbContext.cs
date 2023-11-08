@@ -1,11 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using MuTian.Sky.Core.Dependency;
 using MuTian.Sky.Uow.Attributes;
+using MuTian.Sky.Uow.Interfaces;
 
 namespace MuTian.Sky.Uow
 {
     [NoUnitOfWork]
-    public class MuTianDbContext<TDbContext> : DbContext where TDbContext : DbContext
+    public class MuTianDbContext<TDbContext> : DbContext, IMuTianDbContext where TDbContext : DbContext
     {
         public IUnitOfWorkManager UnitOfWorkManager { get; set; }
         public MuTianDbContext()
