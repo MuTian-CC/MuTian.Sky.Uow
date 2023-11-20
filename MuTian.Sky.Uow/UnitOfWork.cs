@@ -8,7 +8,6 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Data;
-using Microsoft.EntityFrameworkCore.ChangeTracking;
 using MuTian.Sky.Uow.Attributes;
 
 namespace MuTian.Sky.Uow
@@ -80,6 +79,8 @@ namespace MuTian.Sky.Uow
             return DbContexts.FirstOrDefault(c => c.GetType() == typeof(T));
         }
 
+
+
         /// <summary>
         /// 如果需要开启事务，isBeginUnitControl必须为true
         /// </summary>
@@ -126,7 +127,6 @@ namespace MuTian.Sky.Uow
                         {
                             continue;
                         }
-
                         using var transaction = await dbContext.Database.BeginTransactionAsync(level, cancellationToken);
                         dbContext.Database.SetCommandTimeout(timeOut);
                         try

@@ -9,7 +9,5 @@ namespace MuTian.Sky.Uow
     public class UnitOfWorkManager : IUnitOfWorkManager
     {
         public IUnitOfWork CurrentUnitOfWork { get; set; }
-
-
     }
 }

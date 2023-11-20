@@ -2,7 +2,6 @@
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
-using MuTian.Sky.Core.Extensions;
 using MuTian.Sky.Uow.Filters;
 using MuTian.Sky.Uow.Extensions;
 using MuTian.Sky.Core;
@@ -16,6 +15,7 @@ namespace MuTian.Sky.Uow.API.Test
             var builder = WebApplication.CreateBuilder(args);
 
             builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());
+
             builder.Host.ConfigureContainer<ContainerBuilder>(config =>
             {
                 config.RegisterModule<MuTianAutomaticInjectionModule>();

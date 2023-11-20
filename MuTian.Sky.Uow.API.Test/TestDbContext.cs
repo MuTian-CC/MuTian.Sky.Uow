@@ -3,7 +3,7 @@ using MuTian.Sky.Core.Dependency;
 
 namespace MuTian.Sky.Uow.API.Test
 {
-    public class TestDbContext : MuTianDbContext<TestDbContext>,IDependencyScoped
+    public class TestDbContext : MuTianDbContext<TestDbContext>
     {
         public DbSet<User> Users { get; set; }
         public TestDbContext()

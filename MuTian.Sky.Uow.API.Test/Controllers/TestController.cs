@@ -9,10 +9,10 @@ namespace MuTian.Sky.Uow.API.Test.Controllers
     [ApiController]
     public class TestController : ControllerBase
     {
-        public TestController(TestDbContext dbContext, IUnitOfWork unitOfWork)
+        public TestController(IUnitOfWorkManager UnitOfWorkManager)
         {
-            DbContext = dbContext;
-            UnitOfWork = unitOfWork;
+            DbContext = UnitOfWorkManager.CurrentUnitOfWork.GetDbContext<TestDbContext>() as TestDbContext;
+            UnitOfWork = UnitOfWorkManager.CurrentUnitOfWork;
         }
 
         public TestDbContext DbContext { get; }
